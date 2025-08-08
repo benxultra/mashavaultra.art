@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mashava Ultra V2 - Registration</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        font-family: 'Ubuntu', sans-serif;
+        background: #111a24; /* Dark blue from the poster */
+        color: #e4eef0;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 810px;
+        width: 100%;
+        margin: auto;
+        background: #1c2a3a; /* Slightly lighter dark blue */
+        color: #e4eef0;
+        padding: 25px;
+        border-radius: 12px;
+        position: relative;
+        box-shadow: 0 0 25px rgba(255, 91, 4, 0.6); /* Enhanced Neon orange shadow */
+        border: 2px solid #1a968a; /* Turquoise border */
+      }
+
+      .logo {
+        display: block;
+        margin: 0 auto 15px auto;
+        width: 140px;
+      }
+
+      h2 {
+        text-align: center;
+        margin: 10px 0 25px 0;
+        font-size: 1.5rem; /* Larger title */
+        color: #e4eef0; /* Changed to Neon White */
+        text-shadow: 0 0 5px rgba(228, 239, 240, 0.5); /* Neon White text shadow */
+      }
+
+      .form-row {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+      }
+
+      .form-field {
+        flex: 1;
+        min-width: 200px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 2px solid #1a968a;
+        font-family: 'Ubuntu', sans-serif;
+        font-size: 1rem;
+        background-color: #111a24;
+        color: #e4eef0;
+        transition: background-color 0.3s ease, color 0.3s ease,
+          border-color 0.3s ease, box-shadow 0.3s ease;
+        box-sizing: border-box;
+      }
+
+      input::placeholder {
+        color: #a9b3b8;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #ff5b04;
+        box-shadow: 0 0 10px rgba(255, 91, 4, 0.7);
+      }
+
+      .edited {
+        background-color: #1a968a;
+        color: white;
+        border-color: #ff5b04;
+      }
+
+      button {
+        background: #ff5b04;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        flex: 1;
+      }
+
+      button:hover {
+        background: #ff7b33;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(255, 91, 4, 0.4);
+      }
+
+      #generateReportBtn {
+        background: #1a968a;
+      }
+
+      #generateReportBtn:hover {
+        background: #25a89b;
+        box-shadow: 0 6px 12px rgba(26, 150, 138, 0.4);
+      }
+
+      #logoutBtn {
+        background: #d32f2f;
+      }
+
+      #logoutBtn:hover {
+        background: #e53935;
+        box-shadow: 6px 12px rgba(211, 47, 47, 0.4);
+      }
+
+      /* Pop-up and Report Tile styles */
+      .popup-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+      }
+
+      .popup {
+        background: #111a24;
+        color: #e4eef0;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 0 25px rgba(26, 150, 138, 0.8);
+        border: 2px solid #1a968a;
+        max-width: 90%;
+        width: 800px;
+        text-align: left;
+        position: relative;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+     
+      .popup-success-title {
+        text-align: center;
+        color: #1a968a;
+        font-size: 1.5rem;
+      }
+
+      .popup-message {
+        text-align: center;
+      }
+
+      #report-content {
+        margin-top: 15px;
+        font-size: 14px;
+      }
+
+      .report-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+     
+      #report-title {
+        color: #e4eef0;
+        text-shadow: 0 0 5px rgba(228, 239, 240, 0.5);
+      }
+
+      .report-filter-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        gap: 15px;
+        background-color: #111a24;
+        padding: 10px;
+        border-radius: 8px;
+        flex-wrap: wrap;
+      }
+     
+      .report-filter-container select {
+          min-width: 150px;
+      }
+
+      #report-content h3 {
+        margin-top: 0;
+        color: #1a968a;
+        border-bottom: 2px solid #ff5b04;
+        padding-bottom: 5px;
+      }
+
+      #report-table-container {
+          overflow-x: auto;
+      }
+
+      .report-table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-top: 15px;
+      }
+
+      .report-table th, .report-table td {
+          border: 1px solid #1a968a;
+          padding: 8px;
+          text-align: left;
+      }
+
+      .report-table thead {
+          background-color: #1c2a3a;
+          position: sticky;
+          top: 0;
+      }
+
+      .summary-stats {
+        margin-top: 15px;
+        padding: 15px;
+        background-color: #ff5b04;
+        border-radius: 8px;
+        color: white;
+        text-align: center;
+      }
+
+      .summary-stats h3 {
+        color: white;
+        border-bottom: none;
+      }
+
+      .summary-stats p {
+        margin: 5px 0;
+        font-size: 1.1rem;
+      }
+
+      .report-item {
+        background-color: #002147;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        border-left: 4px solid #1a968a;
+      }
+
+      .report-item p {
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      .footer {
+        padding-top: 20px;
+        margin-top: 20px;
+        text-align: center;
+        font-size: 0.9rem;
+        color: #a9b3b8;
+        border-top: 1px solid #1a968a;
+      }
+
+      .autocomplete-container,
+      .fetch-container {
+        position: relative;
+        flex: 1;
+        min-width: 200px;
+      }
+
+      .suggestions {
+        background: #002147;
+        color: #e4eef0;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        max-height: 150px;
+        overflow-y: auto;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        border: 1px solid #1a968a;
+        display: none; /* Initially hidden */
+      }
+      
+      .suggestions.visible {
+          display: block;
+      }
+
+      .suggestions div {
+        padding: 10px;
+        cursor: pointer;
+        border-bottom: 1px solid #111a24;
+      }
+      .suggestions div:last-child {
+        border-bottom: none;
+      }
+
+      .suggestions div:hover, .suggestions div.selected {
+        background-color: #1a968a;
+        color: white;
+      }
+      .popup-close-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: #e4eef0;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <img src="logo.png" alt="Mashava Logo" class="logo" />
+      <h2>THE REGISTRATION DESK</h2>
+      <form id="registrationForm">
+        <div class="form-row">
+          <div class="form-field">
+            <input
+              type="text"
+              name="name"
+              placeholder="Name"
+              required
+              oninput="capitalizeText(this); this.classList.add('edited');"
+            />
+          </div>
+          <div class="form-field">
+            <input
+              type="text"
+              name="surname"
+              placeholder="Surname"
+              required
+              oninput="capitalizeText(this); this.classList.add('edited');"
+            />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <select
+              name="gender"
+              required
+              onchange="this.classList.add('edited');"
+            >
+              <option value="">Select Gender...</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <select
+              name="role"
+              required
+              onchange="this.classList.add('edited');"
+            >
+              <option value="">Select Role...</option>
+              <option>Pastor</option>
+              <option>Elder</option>
+              <option>Deacon</option>
+              <option>Organiser</option>
+              <option>Father</option>
+              <option>Mother</option>
+              <option>Youth</option>
+              <option>Sunday School Under 12</option>
+              <option>Observer</option>
+              <option>Delegate</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <select
+              name="region"
+              required
+              onchange="this.classList.add('edited');"
+            >
+              <option value="">Select Region...</option>
+              <option>Mashonaland</option>
+              <option>Mashonaland West</option>
+              <option>Gokwe</option>
+              <option>Matabeleland North</option>
+              <option>Matabeleland South</option>
+              <option>Midlands</option>
+              <option>Manicaland North</option>
+              <option>Manicaland South</option>
+              <option>Masvingo</option>
+            </select>
+          </div>
+          <div class="form-field autocomplete-container">
+            <input
+              type="text"
+              name="assembly"
+              placeholder="Assembly"
+              required
+              oninput="capitalizeText(this); this.classList.add('edited'); showAssemblySuggestions(this.value)"
+            />
+            <div id="assemblySuggestions" class="suggestions"></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <select
+              name="event"
+              required
+              onchange="this.classList.add('edited');"
+            >
+              <option value="">Select Event...</option>
+              <option>Mothers and Easter Convention</option>
+              <option>NYC</option>
+              <option>Girls and Men Christmas Convention</option>
+              <option>National Assembly</option>
+              <option>Summer School</option>
+              <option>Winter School</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <input
+              type="tel"
+              name="phone"
+              placeholder="Phone Number (e.g., 0771234567)"
+              required
+              oninput="this.classList.add('edited');"
+              autocomplete="off"
+              pattern="[0-9]{10}"
+              title="Phone number must be exactly 10 digits."
+            />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <select
+              name="amount"
+              required
+              onchange="this.classList.add('edited');"
+            >
+              <option value="">Amount Paid...</option>
+              <option>$20</option>
+              <option>$25</option>
+              <option>$30</option>
+              <option>$35</option>
+              <option>$40</option>
+              <option>$45</option>
+              <option>$50</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <select
+              name="payment"
+              required
+              onchange="this.classList.add('edited');"
+            >
+              <option value="">Payment Method...</option>
+              <option>Cash</option>
+              <option>Ecocash</option>
+              <option>Bank Transfer</option>
+              <option>Innbucks</option>
+              <option>Onemoney</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <button type="submit">Submit Registration</button>
+          <button type="button" id="generateReportBtn">Generate Report</button>
+          <button type="button" id="logoutBtn" onclick="window.location.href='index.html'">
+            Logout
+          </button>
+        </div>
+        <div class="form-row">
+          <div class="fetch-container">
+             <input
+              type="text"
+              id="fetchInput"
+              placeholder="🔍 Search and Fetch Registrant..."
+            />
+            <div id="suggestions" class="suggestions"></div>
+          </div>
+        </div>
+      </form>
+      <div class="footer">
+        <p>&copy; 2025 Mashava Ultra V2. All Rights Reserved.</p>
+      </div>
+    </div>
+
+    <div id="popup-overlay" class="popup-overlay" style="display: none;">
+      <div id="popup" class="popup">
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+    <script>
+      // YOUR FIREBASE CONFIGURATION HERE
+      var firebaseConfig = {
+        apiKey: "YOUR_API_KEY",
+        authDomain: "YOUR_AUTH_DOMAIN",
+        projectId: "YOUR_PROJECT_ID",
+        storageBucket: "YOUR_STORAGE_BUCKET",
+        messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+        appId: "YOUR_APP_ID"
+      };
+
+      // Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+
+      let allRegistrations = [];
+      let allAssemblies = [];
+      let allEvents = [];
+      let allRegions = [];
+
+      async function fetchInitialData() {
+        try {
+          const snapshot = await db.collection("registrations").get();
+          allRegistrations = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          allAssemblies = [...new Set(allRegistrations.map(c => c.assembly))].filter(a => a);
+          allEvents = [...new Set(allRegistrations.map(c => c.event))].filter(e => e);
+          allRegions = [...new Set(allRegistrations.map(c => c.region))].filter(r => r);
+        } catch (error) {
+          console.error("Error fetching initial data: ", error);
+        }
+      }
+     
+      document.addEventListener('DOMContentLoaded', fetchInitialData);
+
+      function capitalizeText(element) {
+        element.value = element.value
+          .toLowerCase()
+          .replace(/(^\w|\s\w)/g, (m) => m.toUpperCase());
+      }
+
+      function closePopup() {
+        document.getElementById('popup-overlay').style.display = 'none';
+        document.getElementById('popup').innerHTML = '';
+        document.getElementById('registrationForm').reset();
+        document.querySelectorAll('.edited').forEach(el => el.classList.remove('edited'));
+      }
+      
+      function showSuccessPopup(name, surname) {
+        const popupContent = document.getElementById('popup');
+        popupContent.innerHTML = `
+          <div class="popup-header">
+            <button class="popup-close-btn" onclick="closePopup()">&#x2715;</button>
+          </div>
+          <h2 class="popup-success-title">Registration Successful!</h2>
+          <p class="popup-message">Registration for ${name} ${surname} has been submitted successfully.</p>
+        `;
+        document.getElementById('popup-overlay').style.display = 'flex';
+      }
+
+      async function showReportPopup() {
+        const reportContent = document.getElementById('popup');
+       
+        reportContent.innerHTML = `
+          <div class="report-header">
+            <h2 id="report-title">Registration Report</h2>
+            <button class="popup-close-btn" onclick="closePopup()">&#x2715;</button>
+          </div>
+          <div class="report-filter-container">
+            <div>
+                <label for="event-filter" style="color:#e4eef0">Filter by Event:</label>
+                <select id="event-filter" class="edited" onchange="renderReport()">
+                    <option value="all">All Events</option>
+                    ${allEvents.map(e => `<option value="${e}">${e}</option>`).join('')}
+                </select>
+            </div>
+            <div>
+                <label for="region-filter" style="color:#e4eef0">Filter by Region:</label>
+                <select id="region-filter" class="edited" onchange="renderReport()">
+                    <option value="all">All Regions</option>
+                    ${allRegions.map(r => `<option value="${r}">${r}</option>`).join('')}
+                </select>
+            </div>
+            <button id="exportReportBtn" onclick="exportReportToXLS()">Export to XLS</button>
+          </div>
+          <div id="report-data-container"></div>
+        `;
+        document.getElementById('popup-overlay').style.display = 'flex';
+        renderReport();
+      }
+     
+      function renderReport() {
+        const eventFilter = document.getElementById('event-filter').value;
+        const regionFilter = document.getElementById('region-filter').value;
+        const container = document.getElementById('report-data-container');
+       
+        let filteredData = allRegistrations.filter(c =>
+            (eventFilter === 'all' || c.event === eventFilter) &&
+            (regionFilter === 'all' || c.region === regionFilter)
+        );
+
+        if (filteredData.length > 0) {
+            const totalRegistrants = filteredData.length;
+            const totalAmount = filteredData.reduce((sum, c) => sum + (parseFloat(c.amount.substring(1)) || 0), 0);
+            
+            let tableHTML = `
+                <div class="summary-stats">
+                  <p>Total Registrants: <strong>${totalRegistrants}</strong></p>
+                  <p>Total Amount Collected: <strong>$${totalAmount.toFixed(2)}</strong></p>
+                </div>
+                <div id="report-table-container">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Surname</th>
+                            <th>Role</th>
+                            <th>Region</th>
+                            <th>Assembly</th>
+                            <th>Event</th>
+                            <th>Phone</th>
+                            <th>Amount</th>
+                            <th>Payment</th>
+                            <th>Registered By</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filteredData.map(c => `
+                            <tr>
+                                <td>${c.name}</td>
+                                <td>${c.surname}</td>
+                                <td>${c.role}</td>
+                                <td>${c.region}</td>
+                                <td>${c.assembly}</td>
+                                <td>${c.event}</td>
+                                <td>${c.phone}</td>
+                                <td>${c.amount}</td>
+                                <td>${c.registeredBy || 'N/A'}</td>
+                                <td>${new Date(c.registrationDate.seconds * 1000).toLocaleString()}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                </div>
+            `;
+            container.innerHTML = tableHTML;
+        } else {
+            container.innerHTML = `<p style="text-align: center;">No data found for the selected filters.</p>`;
+        }
+      }
+
+      function exportReportToXLS() {
+          const eventFilter = document.getElementById('event-filter').value;
+          const regionFilter = document.getElementById('region-filter').value;
+         
+          const table = document.querySelector('.report-table');
+          if (!table) {
+              alert('No data to export.');
+              return;
+          }
+
+          const html = table.outerHTML;
+          const blob = new Blob([html], { type: 'application/vnd.ms-excel' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          const fileName = `Mashava_report_${eventFilter}_${regionFilter}.xls`;
+          link.download = fileName;
+          link.click();
+          URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('registrationForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        // Manual validation check for all required fields
+        const formFields = document.querySelectorAll('#registrationForm [required]');
+        let isFormValid = true;
+        for (const field of formFields) {
+            if (!field.value || (field.tagName === 'SELECT' && field.value === '')) {
+                isFormValid = false;
+                alert(`Please fill in the '${field.name}' field.`);
+                field.focus();
+                return;
+            }
+        }
+        
+        const phoneInput = document.querySelector('input[name="phone"]');
+        if (!phoneInput.checkValidity()) {
+            alert('Phone number must be exactly 10 digits.');
+            phoneInput.focus();
+            return;
+        }
+
+        const formData = new FormData(this);
+        const registrationData = Object.fromEntries(formData.entries());
+        registrationData.registrationDate = firebase.firestore.FieldValue.serverTimestamp();
+        registrationData.registeredBy = "admin@mashava.org"; 
+
+        try {
+          await db.collection("registrations").add(registrationData);
+          showSuccessPopup(registrationData.name, registrationData.surname);
+          // Re-fetch data to update the report and search suggestions
+          await fetchInitialData();
+        } catch (error) {
+          alert("Error during registration: " + error.message);
+          console.error("Error adding document: ", error);
+        }
+      });
+
+      document.getElementById('generateReportBtn').addEventListener('click', showReportPopup);
+
+      function showAssemblySuggestions(query) {
+        const assemblySuggestions = document.getElementById('assemblySuggestions');
+        assemblySuggestions.innerHTML = '';
+        if (!query) {
+            assemblySuggestions.classList.remove('visible');
+            return;
+        }
+        assemblySuggestions.classList.add('visible');
+       
+        const matches = allAssemblies.filter(a => a.toLowerCase().includes(query.toLowerCase()));
+       
+        matches.forEach(assembly => {
+          const div = document.createElement('div');
+          div.textContent = assembly;
+          div.onclick = () => {
+            document.querySelector('input[name="assembly"]').value = assembly;
+            assemblySuggestions.innerHTML = '';
+            assemblySuggestions.classList.remove('visible');
+          };
+          assemblySuggestions.appendChild(div);
+        });
+      }
+
+      const fetchInput = document.getElementById('fetchInput');
+      const suggestions = document.getElementById('suggestions');
+
+      function navigateSuggestions(event, inputElement, suggestionsContainer) {
+          const items = suggestionsContainer.querySelectorAll('div');
+          if (items.length === 0) return;
+          let selectedItem = suggestionsContainer.querySelector('.selected');
+          let selectedIndex = -1;
+
+          if (selectedItem) {
+              selectedIndex = Array.from(items).indexOf(selectedItem);
+              selectedItem.classList.remove('selected');
+          }
+
+          if (event.key === 'ArrowDown') {
+              selectedIndex = (selectedIndex + 1) % items.length;
+              event.preventDefault(); 
+          } else if (event.key === 'ArrowUp') {
+              selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+              event.preventDefault(); 
+          } else if (event.key === 'Enter') {
+              if (selectedItem) {
+                  selectedItem.click();
+              }
+              return;
+          } else {
+              return;
+          }
+
+          const newSelectedItem = items[selectedIndex];
+          newSelectedItem.classList.add('selected');
+          newSelectedItem.scrollIntoView({ block: 'nearest' });
+      }
+
+      fetchInput.addEventListener('keydown', (event) => {
+          navigateSuggestions(event, fetchInput, suggestions);
+      });
+
+      document.querySelector('input[name="assembly"]').addEventListener('keydown', (event) => {
+          const assemblySuggestions = document.getElementById('assemblySuggestions');
+          navigateSuggestions(event, event.target, assemblySuggestions);
+      });
+      
+      fetchInput.addEventListener('input', function () {
+        const query = this.value.toLowerCase();
+        suggestions.innerHTML = '';
+        if (!query) {
+            suggestions.classList.remove('visible');
+            return;
+        }
+        suggestions.classList.add('visible');
+
+        const matches = allRegistrations.filter(
+          (c) =>
+          (c.name && c.name.toLowerCase().includes(query)) ||
+          (c.surname && c.surname.toLowerCase().includes(query)) ||
+          (c.phone && c.phone.includes(query))
+        );
+        matches.forEach((c) => {
+          const div = document.createElement('div');
+          div.textContent = `${c.name} ${c.surname} - ${c.assembly}`;
+          div.onclick = () => {
+            showDetailedReportPopup(c);
+            suggestions.innerHTML = '';
+            suggestions.classList.remove('visible');
+            fetchInput.value = '';
+          };
+          suggestions.appendChild(div);
+        });
+      });
+
+      function showDetailedReportPopup(data) {
+        const popupContent = document.getElementById('popup');
+        popupContent.innerHTML = `
+          <div class="popup-header">
+            <h2 class="popup-success-title">Registrant Details</h2>
+            <button class="popup-close-btn" onclick="closePopup()">&#x2715;</button>
+          </div>
+          <div class="report-item">
+            <p><strong>Name:</strong> ${data.name} ${data.surname}</p>
+            <p><strong>Gender:</strong> ${data.gender}</p>
+            <p><strong>Role:</strong> ${data.role}</p>
+            <p><strong>Region:</strong> ${data.region}</p>
+            <p><strong>Assembly:</strong> ${data.assembly}</p>
+            <p><strong>Event:</strong> ${data.event}</p>
+            <p><strong>Phone:</strong> ${data.phone}</p>
+            <p><strong>Amount Paid:</strong> ${data.amount}</p>
+            <p><strong>Payment Method:</strong> ${data.payment}</p>
+            <p><strong>Registered By:</strong> ${data.registeredBy || 'N/A'}</p>
+            <p><strong>Registration Date:</strong> ${new Date(data.registrationDate.seconds * 1000).toLocaleString()}</p>
+          </div>
+        `;
+        document.getElementById('popup-overlay').style.display = 'flex';
+      }
+
+    </script>
+  </body>
+</html>

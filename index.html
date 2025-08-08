@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mashava Ultra V2 - Home</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Ubuntu', sans-serif;
+        margin: 0;
+        background: #111a24;
+        color: #e4eef0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      header {
+        background-color: #0d161f;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 2.2em;
+        font-weight: bold;
+        border-bottom: 2px solid #1a968a;
+        display: block;
+        padding: 20px 0;
+      }
+
+      header img {
+        display: block;
+        margin: 0 auto;
+        height: 60px; /* Matched size from registration page */
+        width: 120px; /* Adjusted for rectangular shape */
+      }
+
+      nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        background-color: #1a968a;
+        padding: 12px;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 10px 18px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      nav a:hover {
+        background-color: #25a89b;
+      }
+
+      main {
+        flex: 1;
+        padding: 40px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .main-content {
+        max-width: 810px;
+        width: 100%;
+        padding: 30px;
+        background: #111a24;
+        border-radius: 12px;
+        box-shadow: 0 0 18px #ff5b04;
+        border: 1px solid #1a968a;
+        text-align: center;
+      }
+
+      .main-content h2 {
+        color: #1a968a;
+        margin-top: 0;
+        font-size: 2em;
+      }
+
+      .main-content p {
+        font-size: 1.1em;
+        line-height: 1.6;
+      }
+
+      .start-btn {
+        background-color: #ff5b04;
+        color: white;
+        padding: 14px 28px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1em;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+        margin-top: 20px;
+      }
+
+      .start-btn:hover {
+        background-color: #ff7b33;
+      }
+
+      footer {
+        background-color: #0d161f;
+        color: #a9b3b8;
+        text-align: center;
+        padding: 16px;
+        font-size: 0.9em;
+        border-top: 2px solid #1a968a;
+      }
+
+      .popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.95);
+        background: #111a24;
+        color: #e4eef0;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(255, 91, 4, 0.7);
+        z-index: 9999;
+        display: none;
+        width: 320px;
+        max-width: 90%;
+        text-align: center;
+        border: 1px solid #ff5b04;
+        transition: all 0.3s ease-in-out;
+      }
+
+      .popup.show {
+        display: block;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      .popup h3 {
+        color: #1a968a;
+        margin-top: 0;
+      }
+
+      .popup p {
+        font-size: 1em;
+      }
+
+      .popup input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 6px;
+        border: 1px solid #ff5b04;
+        background-color: #002147;
+        color: white;
+        font-size: 1em;
+      }
+
+      .popup input::placeholder {
+        color: #ccc;
+      }
+
+      .popup button {
+        background-color: #ff5b04;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 0.95em;
+        margin-top: 10px;
+        transition: background-color 0.3s ease;
+      }
+
+      .popup button:hover {
+        background-color: #ff7b33;
+      }
+
+      .popup #cancelBtn, .popup #aboutCloseBtn {
+        background-color: #1a968a;
+        margin-left: 8px;
+      }
+
+      .popup #cancelBtn:hover, .popup #aboutCloseBtn:hover {
+        background-color: #25a89b;
+      }
+
+      .error {
+        color: #ff5b04;
+        font-size: 0.9em;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <img src="logo.png" alt="Mashava Ultra V2 Logo" />
+    </header>
+
+    <nav>
+      <a onclick="openLogin('admin')">Admin Login</a>
+      <a onclick="openLogin('user')">Register</a>
+      <a onclick="openAbout()">About</a>
+    </nav>
+
+    <main>
+      <div class="main-content">
+        <h2>Welcome to the Registration Desk</h2>
+        <p>
+          Streamline your experience across mobile and desktop—beautifully and
+          simply. Designed to handle your data needs with elegance and ease.
+        </p>
+        <button class="start-btn" onclick="openLogin('user')">Get Started</button>
+      </div>
+    </main>
+
+    <footer>
+      &copy; 2025 Mashava Ultra V2. Crafted with vision - benxultra.
+    </footer>
+
+    <div id="loginPopup" class="popup" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <h3 id="loginTitle">Login</h3>
+      <input type="email" id="email" placeholder="Email" autocomplete="username" required />
+      <input type="password" id="password" placeholder="Password" autocomplete="current-password" required />
+      <button onclick="validateLogin()">Login</button>
+      <button onclick="closeLogin()" id="cancelBtn">Cancel</button>
+      <div id="errorMsg" class="error"></div>
+    </div>
+
+    <div id="aboutPopup" class="popup" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <h3 id="aboutTitle">About Mashava Ultra V2</h3>
+      <p>
+        Mashava Ultra V2 is an efficient application tailored to manage registration data for a variety of events, including church functions. It is designed to streamline data collection, providing a simple and reliable platform for both administrators and registrants.
+      </p>
+      <button onclick="closeAbout()" id="aboutCloseBtn">Close</button>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-firestore.js"></script>
+
+    <script src="./app.js"></script>
+
+    <script>
+      const loginPopup = document.getElementById('loginPopup');
+      const loginTitle = document.getElementById('loginTitle');
+      const aboutPopup = document.getElementById('aboutPopup');
+      const errorMsg = document.getElementById('errorMsg');
+      let loginType = '';
+
+      function openLogin(type) {
+        loginType = type;
+        if (type === 'admin') {
+          loginTitle.textContent = 'Admin Login';
+        } else if (type === 'user') {
+          loginTitle.textContent = 'Registration Login';
+        }
+        loginPopup.classList.add('show');
+        errorMsg.textContent = '';
+        document.getElementById('email').focus();
+      }
+
+      function closeLogin() {
+        loginPopup.classList.remove('show');
+      }
+
+      function openAbout() {
+        aboutPopup.classList.add('show');
+      }
+
+      function closeAbout() {
+        aboutPopup.classList.remove('show');
+      }
+
+      function validateLogin() {
+        const password = document.getElementById('password').value.trim();
+        const email = document.getElementById('email').value.trim();
+        let redirectPage = '';
+        let isSuccess = false;
+
+        if (loginType === 'admin') {
+          // Admin credentials check
+          if (email === 'admin@mashava.com' && password === 'admin2025') {
+            redirectPage = 'admin_dashboard.html';
+            isSuccess = true;
+          }
+        } else if (loginType === 'user') {
+          // User/Registration credentials check
+          if (password === 'mashava2025' && email !== '') {
+            redirectPage = 'register.html';
+            isSuccess = true;
+          }
+        }
+
+        if (isSuccess) {
+          window.location.href = redirectPage;
+        } else {
+          errorMsg.textContent = 'Incorrect credentials. Try again.';
+        }
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (loginPopup.classList.contains('show') && e.key === 'Enter') {
+          validateLogin();
+        }
+      });
+    </script>
+    </body>
+</html>

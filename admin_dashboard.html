@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Dashboard - Mashava Ultra V2</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Ubuntu', sans-serif;
+        margin: 0;
+        background: #111a24;
+        color: #e4eef0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      header {
+        background-color: #0d161f;
+        color: white;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 2.2em;
+        font-weight: bold;
+        border-bottom: 2px solid #1a968a;
+        position: relative;
+      }
+
+      header .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      header img {
+        height: 60px;
+        width: auto;
+        display: block;
+      }
+      
+      header h1 {
+        font-size: 1.5em;
+        margin: 0;
+        color: #e4eef0;
+      }
+
+      nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        background-color: #1a968a;
+        padding: 12px;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 10px 18px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      nav a:hover {
+        background-color: #25a89b;
+      }
+
+      main {
+        flex: 1;
+        padding: 40px 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .dashboard-tile {
+        height: 180px;
+        padding: 30px;
+        background: #111a24;
+        border-radius: 12px;
+        box-shadow: 0 0 18px #ff5b04;
+        border: 1px solid #1a968a;
+        text-align: center;
+        text-decoration: none;
+        color: #e4eef0;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .dashboard-tile:hover {
+        transform: translateY(-5px);
+      }
+
+      .dashboard-tile h3 {
+        color: #1a968a;
+        margin-top: 0;
+        font-size: 1.5em;
+      }
+
+      .dashboard-tile p {
+        font-size: 0.9em;
+      }
+
+      footer {
+        background-color: #0d161f;
+        color: #a9b3b8;
+        text-align: center;
+        padding: 16px;
+        font-size: 0.9em;
+        border-top: 2px solid #1a968a;
+      }
+
+      .logout-btn {
+        background-color: #ff5b04;
+        color: white;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.9em;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+      }
+
+      .logout-btn:hover {
+        background-color: #ff7b33;
+      }
+
+      .popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.95);
+        background: #111a24;
+        color: #e4eef0;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(255, 91, 4, 0.7);
+        z-index: 9999;
+        display: none;
+        width: 80vw;
+        max-width: 700px;
+        max-height: 90vh;
+        overflow-y: auto;
+        text-align: center;
+        border: 1px solid #ff5b04;
+        transition: all 0.3s ease-in-out;
+      }
+
+      .popup.show {
+        display: block;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      .popup h3 {
+        color: #1a968a;
+        margin-top: 0;
+      }
+
+      .popup p {
+        font-size: 1em;
+      }
+
+      .popup input[type="text"],
+      .popup input[type="number"],
+      .popup select,
+      .popup input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 6px;
+        border: 1px solid #ff5b04;
+        background-color: #002147;
+        color: white;
+        font-size: 1em;
+      }
+
+      .popup input::placeholder {
+        color: #ccc;
+      }
+
+      .popup button {
+        background-color: #ff5b04;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 0.95em;
+        margin-top: 10px;
+        transition: background-color 0.3s ease;
+      }
+
+      .popup button:hover {
+        background-color: #ff7b33;
+      }
+
+      .popup .cancel-btn {
+        background-color: #1a968a;
+        margin-left: 8px;
+      }
+
+      .popup .cancel-btn:hover {
+        background-color: #25a89b;
+      }
+
+      .form-section {
+        border-bottom: 1px solid #1a968a;
+        padding: 15px 0;
+        text-align: left;
+      }
+
+      .form-section:last-child {
+        border-bottom: none;
+      }
+
+      .form-section h4 {
+        color: #ff5b04;
+        margin: 0 0 10px 0;
+      }
+
+      .input-group {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .input-group label {
+        white-space: nowrap;
+      }
+
+      .input-group .usd-amount {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .input-group .usd-amount span {
+        min-width: 20px;
+        text-align: center;
+      }
+
+      .total-amount {
+        background-color: #0d161f;
+        padding: 10px;
+        border-radius: 6px;
+        font-weight: bold;
+        text-align: center;
+        margin-top: 10px;
+      }
+
+      .sub-total-row {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        margin-top: 5px;
+      }
+
+      .sub-total-row label {
+        color: #1a968a;
+        font-weight: normal;
+      }
+
+      .sub-total-row span {
+        font-size: 1em;
+        min-width: 80px;
+      }
+
+      .function-systems-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      
+      .food-input-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .food-input-row label {
+        min-width: 80px;
+      }
+
+      .qty-input {
+        width: 60px;
+      }
+      
+      .amount-input {
+        flex-grow: 1;
+      }
+
+      .food-input-row .usd-amount {
+        flex-shrink: 0;
+        width: 120px;
+      }
+
+      /* Styles for the user list */
+      .user-list {
+        list-style-type: none;
+        padding: 0;
+        margin-top: 20px;
+      }
+
+      .user-list li {
+        background-color: #0d161f;
+        border: 1px solid #1a968a;
+        border-radius: 6px;
+        padding: 10px 15px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .user-list li button {
+        margin-left: 10px;
+        font-size: 0.8em;
+        padding: 6px 12px;
+      }
+
+      .edit-btn {
+        background-color: #1a968a;
+      }
+      .edit-btn:hover {
+        background-color: #25a89b;
+      }
+
+      .delete-btn {
+        background-color: #ff5b04;
+      }
+      .delete-btn:hover {
+        background-color: #ff7b33;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo-container">
+        <img src="logo.png" alt="Mashava Ultra V2 Logo" />
+        <h1>Administrator Dashboard</h1>
+      </div>
+      <button class="logout-btn" onclick="window.location.href='index.html'">
+        Logout
+      </button>
+    </header>
+
+    <nav>
+      <a href="register.html">Register Participant</a>
+      <a onclick="openManageEvents()">Manage Events</a>
+      <a onclick="openReportPopup()">Generate Report</a>
+    </nav>
+
+    <main>
+      <a onclick="openManageUsersPopup()" class="dashboard-tile">
+        <h3>Manage Users</h3>
+        <p>Add, remove, or change user passwords.</p>
+      </a>
+      <a onclick="openManageEvents()" class="dashboard-tile">
+        <h3>Manage Events</h3>
+        <p>Update budgets and other event details.</p>
+      </a>
+      <a onclick="generateUserActivityReport()" class="dashboard-tile">
+        <h3>Generate Report</h3>
+        <p>Create a report on user activity.</p>
+      </a>
+    </main>
+
+    <footer>
+      &copy; 2025 Mashava Ultra V2. Crafted with vision - benxultra.
+    </footer>
+
+    <div
+      id="manageEventsPopup"
+      class="popup"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="eventsTitle"
+    >
+      <h3 id="eventsTitle">Manage Events</h3>
+      <div class="form-section">
+        <h4>Event Details</h4>
+        <label for="eventFilter">Filter Event:</label>
+        <select id="eventFilter">
+          <option value="">-- Select Event --</option>
+          <option value="MothersEasterConvention">Mothers and Easter convention</option>
+          <option value="NYC">NYC</option>
+          <option value="GirlsMenChristmasConvention">Girls and Men Christmas convention</option>
+          <option value="SummerSchool">Summer school</option>
+          <option value="WinterSchool">Winter school</option>
+          <option value="NationalAssembly">National assembly</option>
+        </select>
+        <label for="attendanceDropdown">Expected Attendance:</label>
+        <select id="attendanceDropdown">
+          <option value="200">200</option>
+          <option value="250">250</option>
+          <option value="300">300</option>
+          <option value="350">350</option>
+          <option value="400">400</option>
+          <option value="500">500</option>
+          <option value="1000">1000</option>
+          <option value="1500">1500</option>
+          <option value="1800">1800</option>
+          <option value="2000">2000</option>
+          <option value="2200">2200</option>
+          <option value="2400">2400</option>
+          <option value="2600">2600</option>
+          <option value="2800">2800</option>
+          <option value="3000">3000</option>
+        </select>
+      </div>
+
+      <div class="form-section">
+        <h4>Budget</h4>
+        <div class="form-section">
+          <h4>Function Systems</h4>
+          <div class="function-systems-grid">
+            <div class="input-group">
+              <label for="paSystemAmount">PA system:</label>
+              <input type="number" id="paSystemAmount" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+            <div class="input-group">
+              <label for="lightScreenAmount">Stage, screens and lighting:</label>
+              <input type="number" id="lightScreenAmount" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+            <div class="input-group">
+              <label for="mediaAmount">Media:</label>
+              <input type="number" id="mediaAmount" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+            <div class="input-group">
+              <label for="powerAmount">Power:</label>
+              <input type="number" id="powerAmount" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+          </div>
+          <div class="sub-total-row">
+            <label>Function Systems Total:</label>
+            <span id="functionSystemsTotal">$0.00</span>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h4>Food Budget</h4>
+          <div class="food-input-row">
+            <label for="beefQuantity">Beef:</label>
+            <input type="number" id="beefQuantity" class="qty-input" placeholder="Qty" oninput="calculateTotals()" />
+            <span>Kgs</span>
+            <div class="usd-amount">
+              <input type="number" id="beefAmount" class="amount-input" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+          </div>
+          <div class="food-input-row">
+            <label for="breadQuantity">Bread:</label>
+            <input type="number" id="breadQuantity" class="qty-input" placeholder="Qty" oninput="calculateTotals()" />
+            <span>Kgs</span>
+            <div class="usd-amount">
+              <input type="number" id="breadAmount" class="amount-input" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+          </div>
+          <div class="food-input-row">
+            <label for="cookingOilQuantity">Cooking Oil:</label>
+            <input type="number" id="cookingOilQuantity" class="qty-input" placeholder="Qty" oninput="calculateTotals()" />
+            <span>Litres</span>
+            <div class="usd-amount">
+              <input type="number" id="cookingOilAmount" class="amount-input" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+          </div>
+          <div class="food-input-row">
+            <label for="greensQuantity">Greens:</label>
+            <input type="number" id="greensQuantity" class="qty-input" placeholder="Qty" oninput="calculateTotals()" />
+            <span>Kgs</span>
+            <div class="usd-amount">
+              <input type="number" id="greensAmount" class="amount-input" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+          </div>
+          <div class="food-input-row">
+            <label for="sugarQuantity">Sugar:</label>
+            <input type="number" id="sugarQuantity" class="qty-input" placeholder="Qty" oninput="calculateTotals()" />
+            <span>Kgs</span>
+            <div class="usd-amount">
+              <input type="number" id="sugarAmount" class="amount-input" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+          </div>
+          <div class="food-input-row">
+            <label for="eggsQuantity">Eggs:</label>
+            <input type="number" id="eggsQuantity" class="qty-input" placeholder="Qty" oninput="calculateTotals()" />
+            <span>Kgs</span>
+            <div class="usd-amount">
+              <input type="number" id="eggsAmount" class="amount-input" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+          </div>
+          <div class="food-input-row">
+            <label for="saltQuantity">Salt:</label>
+            <input type="number" id="saltQuantity" class="qty-input" placeholder="Qty" oninput="calculateTotals()" />
+            <span>Kgs</span>
+            <div class="usd-amount">
+              <input type="number" id="saltAmount" class="amount-input" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+          </div>
+          <div class="food-input-row">
+            <label for="bakedBeansQuantity">Baked Beans:</label>
+            <input type="number" id="bakedBeansQuantity" class="qty-input" placeholder="Qty" oninput="calculateTotals()" />
+            <span>Kgs</span>
+            <div class="usd-amount">
+              <input type="number" id="bakedBeansAmount" class="amount-input" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+          </div>
+          <div class="food-input-row">
+            <label for="margarineQuantity">Margarine:</label>
+            <input type="number" id="margarineQuantity" class="qty-input" placeholder="Qty" oninput="calculateTotals()" />
+            <span>Kgs</span>
+            <div class="usd-amount">
+              <input type="number" id="margarineAmount" class="amount-input" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+          </div>
+          <div class="food-input-row">
+            <label for="peanutButterQuantity">Peanut Butter:</label>
+            <input type="number" id="peanutButterQuantity" class="qty-input" placeholder="Qty" oninput="calculateTotals()" />
+            <span>Kgs</span>
+            <div class="usd-amount">
+              <input type="number" id="peanutButterAmount" class="amount-input" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+          </div>
+          
+          <div class="food-input-row">
+            <label for="maizeMealQuantity">Maize Meal:</label>
+            <input type="number" id="maizeMealQuantity" class="qty-input" placeholder="Qty" oninput="calculateTotals()" />
+            <span>Kgs</span>
+            <div class="usd-amount">
+              <input type="number" id="maizeMealAmount" class="amount-input" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+          </div>
+          <div class="food-input-row">
+            <label for="riceQuantity">Rice:</label>
+            <input type="number" id="riceQuantity" class="qty-input" placeholder="Qty" oninput="calculateTotals()" />
+            <span>Kgs</span>
+            <div class="usd-amount">
+              <input type="number" id="riceAmount" class="amount-input" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+          </div>
+          <div class="food-input-row">
+            <label for="macaroniQuantity">Macaroni:</label>
+            <input type="number" id="macaroniQuantity" class="qty-input" placeholder="Qty" oninput="calculateTotals()" />
+            <span>Kgs</span>
+            <div class="usd-amount">
+              <input type="number" id="macaroniAmount" class="amount-input" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+          </div>
+          <div class="food-input-row">
+            <label for="zviyoQuantity">Zviyo:</label>
+            <input type="number" id="zviyoQuantity" class="qty-input" placeholder="Qty" oninput="calculateTotals()" />
+            <span>Kgs</span>
+            <div class="usd-amount">
+              <input type="number" id="zviyoAmount" class="amount-input" placeholder="Amount" oninput="calculateTotals()" />
+              <span>USD</span>
+            </div>
+          </div>
+
+          <div class="total-amount">
+            <label>Food Total:</label>
+            <span id="foodTotal">$0.00</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="speakerAppreciation">Speaker Appreciation:</label>
+          <input type="text" id="speakerText" placeholder="Description" />
+          <div class="usd-amount">
+            <input type="number" id="speakerAmount" placeholder="Amount" oninput="calculateTotals()" />
+            <span>USD</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="tentsHire">Tents and Utility Hire:</label>
+          <input type="text" id="tentsText" placeholder="Description" />
+          <div class="usd-amount">
+            <input type="number" id="tentsAmount" placeholder="Amount" oninput="calculateTotals()" />
+            <span>USD</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="maintenance">Maintenance:</label>
+          <input type="text" id="maintenanceText" placeholder="Description" />
+          <div class="usd-amount">
+            <input type="number" id="maintenanceAmount" placeholder="Amount" oninput="calculateTotals()" />
+            <span>USD</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="fuelLogistics">Fuel and Logistics:</label>
+          <input type="text" id="fuelText" placeholder="Description" />
+          <div class="usd-amount">
+            <input type="number" id="fuelAmount" placeholder="Amount" oninput="calculateTotals()" />
+            <span>USD</span>
+          </div>
+        </div>
+
+        <div class="total-amount" style="margin-top: 20px; font-size: 1.2em;">
+          <label>Overall Total:</label>
+          <span id="overallTotal">$0.00</span>
+        </div>
+      </div>
+
+      <button onclick="generateBudgetReport()">Generate Report (CSV)</button>
+      <button onclick="closeManageEvents()" class="cancel-btn">Close</button>
+    </div>
+
+    <div
+      id="reportPopup"
+      class="popup"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reportTitle"
+    >
+      <h3 id="reportTitle">Generate Report</h3>
+      <p>Filter by user to see their activity.</p>
+      <input
+        type="text"
+        id="reportUser"
+        placeholder="User Email"
+        autocomplete="off"
+        required
+      />
+      <button onclick="generateUserReport()">Generate Report</button>
+      <button onclick="closeReportPopup()" class="cancel-btn">Cancel</button>
+    </div>
+
+    <div
+      id="manageUsersPopup"
+      class="popup"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="usersTitle"
+    >
+      <h3 id="usersTitle">Manage Users</h3>
+      <div class="form-section">
+        <h4>Add User</h4>
+        <input type="text" id="newUserName" placeholder="Username" />
+        <input type="password" id="newUserPassword" placeholder="Password" />
+        <button onclick="addUser()">Add User</button>
+      </div>
+
+      <div class="form-section">
+        <h4>User List</h4>
+        <ul class="user-list" id="userList">
+          </ul>
+      </div>
+
+      <button onclick="closeManageUsersPopup()" class="cancel-btn">Close</button>
+    </div>
+
+    <script>
+      let users = [
+          { name: 'admin', password: 'password123', activity: 'Created a new event budget' },
+          { name: 'john.doe', password: 'password456', activity: 'Updated food budget for NYC' }
+      ];
+
+      function openManageEvents() {
+        document.getElementById('manageEventsPopup').classList.add('show');
+      }
+
+      function closeManageEvents() {
+        document.getElementById('manageEventsPopup').classList.remove('show');
+      }
+
+      function openReportPopup() {
+        document.getElementById('reportPopup').classList.add('show');
+        document.getElementById('reportUser').focus();
+      }
+
+      function closeReportPopup() {
+        document.getElementById('reportPopup').classList.remove('show');
+      }
+      
+      function openManageUsersPopup() {
+        document.getElementById('manageUsersPopup').classList.add('show');
+        displayUsers();
+      }
+
+      function closeManageUsersPopup() {
+        document.getElementById('manageUsersPopup').classList.remove('show');
+      }
+
+      function generateUserReport() {
+        const userEmail = document.getElementById('reportUser').value.trim();
+        if (userEmail) {
+          alert(`Generating report for user: ${userEmail}`);
+          closeReportPopup();
+        } else {
+          alert('Please enter a user email to generate a report.');
+        }
+      }
+
+      function calculateTotals() {
+        const parse = (id) => parseFloat(document.getElementById(id).value) || 0;
+
+        // Calculate Function Systems Total
+        const functionSystemsTotal = parse('paSystemAmount') + parse('lightScreenAmount') + parse('mediaAmount') + parse('powerAmount');
+        document.getElementById('functionSystemsTotal').textContent = `$${functionSystemsTotal.toFixed(2)}`;
+
+        // Calculate Food Total
+        const foodTotal = 
+            parse('beefAmount') +
+            parse('breadAmount') +
+            parse('cookingOilAmount') +
+            parse('greensAmount') +
+            parse('sugarAmount') +
+            parse('eggsAmount') +
+            parse('saltAmount') +
+            parse('bakedBeansAmount') +
+            parse('margarineAmount') +
+            parse('peanutButterAmount') +
+            parse('maizeMealAmount') + 
+            parse('riceAmount') + 
+            parse('macaroniAmount') + 
+            parse('zviyoAmount');
+        document.getElementById('foodTotal').textContent = `$${foodTotal.toFixed(2)}`;
+
+        // Calculate Overall Total
+        const overallTotal = functionSystemsTotal + foodTotal + parse('speakerAmount') + parse('tentsAmount') + parse('maintenanceAmount') + parse('fuelAmount');
+        document.getElementById('overallTotal').textContent = `$${overallTotal.toFixed(2)}`;
+      }
+
+      function generateBudgetReport() {
+        const parse = (id) => parseFloat(document.getElementById(id).value) || 0;
+        const getQty = (id) => parseFloat(document.getElementById(id).value) || 0;
+
+        const reportData = {
+          event: document.getElementById('eventFilter').value,
+          attendance: document.getElementById('attendanceDropdown').value,
+          functionSystems: {
+            paSystem: parse('paSystemAmount'),
+            lightScreen: parse('lightScreenAmount'),
+            media: parse('mediaAmount'),
+            power: parse('powerAmount'),
+            total: parseFloat(document.getElementById('functionSystemsTotal').textContent.substring(1))
+          },
+          foodBudget: {
+            foodItems: {
+              beef: { quantity: getQty('beefQuantity'), amount: parse('beefAmount') },
+              bread: { quantity: getQty('breadQuantity'), amount: parse('breadAmount') },
+              cookingOil: { quantity: getQty('cookingOilQuantity'), amount: parse('cookingOilAmount') },
+              greens: { quantity: getQty('greensQuantity'), amount: parse('greensAmount') },
+              sugar: { quantity: getQty('sugarQuantity'), amount: parse('sugarAmount') },
+              eggs: { quantity: getQty('eggsQuantity'), amount: parse('eggsAmount') },
+              salt: { quantity: getQty('saltQuantity'), amount: parse('saltAmount') },
+              bakedBeans: { quantity: getQty('bakedBeansQuantity'), amount: parse('bakedBeansAmount') },
+              margarine: { quantity: getQty('margarineQuantity'), amount: parse('margarineAmount') },
+              peanutButter: { quantity: getQty('peanutButterQuantity'), amount: parse('peanutButterAmount') },
+              maizeMeal: { quantity: getQty('maizeMealQuantity'), amount: parse('maizeMealAmount') },
+              rice: { quantity: getQty('riceQuantity'), amount: parse('riceAmount') },
+              macaroni: { quantity: getQty('macaroniQuantity'), amount: parse('macaroniAmount') },
+              zviyo: { quantity: getQty('zviyoQuantity'), amount: parse('zviyoAmount') },
+            },
+            total: parseFloat(document.getElementById('foodTotal').textContent.substring(1))
+          },
+          speaker: parse('speakerAmount'),
+          tents: parse('tentsAmount'),
+          maintenance: parse('maintenanceAmount'),
+          fuel: parse('fuelAmount'),
+          grandTotal: parseFloat(document.getElementById('overallTotal').textContent.substring(1))
+        };
+
+        alert('Generating a CSV report with the following data:\n\n' + JSON.stringify(reportData, null, 2));
+        closeManageEvents();
+      }
+
+      function generateUserActivityReport() {
+          const userActivityReport = users.map(user => {
+              return `Username: ${user.name}, Activity: ${user.activity || 'No recent activity'}`;
+          }).join('\n');
+          
+          alert('Generating User Activity Report:\n\n' + userActivityReport);
+      }
+
+      // User management functions
+      function displayUsers() {
+        const userListElement = document.getElementById('userList');
+        userListElement.innerHTML = ''; // Clear the list
+        users.forEach((user, index) => {
+          const li = document.createElement('li');
+          li.innerHTML = `
+            <span>${user.name}</span>
+            <div>
+              <button class="edit-btn" onclick="editUser(${index})">Edit</button>
+              <button class="delete-btn" onclick="deleteUser(${index})">Delete</button>
+            </div>
+          `;
+          userListElement.appendChild(li);
+        });
+      }
+
+      function addUser() {
+        const nameInput = document.getElementById('newUserName');
+        const passwordInput = document.getElementById('newUserPassword');
+        const name = nameInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        if (name && password) {
+          users.push({ name, password, activity: 'New user added' });
+          nameInput.value = '';
+          passwordInput.value = '';
+          displayUsers();
+        } else {
+          alert('Please enter a username and password.');
+        }
+      }
+
+      function editUser(index) {
+        const newName = prompt('Enter new username:', users[index].name);
+        if (newName !== null) {
+          const newPassword = prompt('Enter new password:', users[index].password);
+          if (newPassword !== null) {
+            users[index].name = newName.trim();
+            users[index].password = newPassword.trim();
+            users[index].activity = `User details updated`;
+            displayUsers();
+          }
+        }
+      }
+
+      function deleteUser(index) {
+        if (confirm(`Are you sure you want to delete user "${users[index].name}"?`)) {
+          users.splice(index, 1);
+          displayUsers();
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,196 @@
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(to right, #e0f7ff, #cceeff);
+    font-family: 'Ubuntu', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .register-box {
+    background: #1976d2;
+    color: white;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    max-width: 650px;
+    width: 94%;
+    animation: fadeIn 0.8s ease forwards;
+    transition: transform 0.3s ease;
+  }
+
+  .register-box:hover {
+    transform: scale(1.01);
+  }
+
+  .logo {
+    display: block;
+    margin: auto;
+    width: 140px;
+    transition: transform 0.3s ease;
+  }
+
+  .logo:hover {
+    transform: scale(1.1);
+  }
+
+  h1 {
+    text-align: center;
+    margin: 10px 0 4px;
+  }
+
+  p.subheading {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.05em;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  input, select {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    font-family: 'Ubuntu', sans-serif;
+    transition: box-shadow 0.3s, transform 0.2s;
+  }
+
+  input:focus, select:focus {
+    box-shadow: 0 0 8px #64b5f6;
+    outline: none;
+    transform: scale(1.02);
+  }
+
+  button {
+    background: #FF9800;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-top: 8px;
+  }
+
+  button:hover {
+    background: #0d47a1;
+    transform: scale(1.05);
+  }
+
+  button.logout {
+    background-color: #d32f2f;
+  }
+
+  button.logout:hover {
+    background-color: #b71c1c;
+  }
+
+  .flash {
+    display: none;
+    margin-top: 10px;
+    font-size: 0.95em;
+  }
+
+  #fetchInput {
+    padding: 10px;
+    font-family: 'Ubuntu', sans-serif;
+    width: 100%;
+    margin-top: 12px;
+    border-radius: 6px;
+    border: none;
+  }
+
+  #fetchResults {
+    margin-top: 8px;
+    background: #bbdefb;
+    color: #000;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.9em;
+  }
+
+  .result-item {
+    padding: 5px;
+    cursor: pointer;
+  }
+
+  .result-item:hover {
+    background-color: #e0e0e0;
+  }
+
+  #detailsTile {
+    background: #bbdefb;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+    color: #000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+
+  #detailsTile button {
+    background-color: #FF9800;
+    color: white;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .popup {
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px;
+    border-radius: 10px;
+    z-index: 9999;
+    text-align: center;
+    display: none;
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  .popup.success {
+    background-color: #dff0d8;
+    border: 2px solid #3c763d;
+    color: #3c763d;
+  }
+
+  .popup.error {
+    background-color: #f2dede;
+    border: 2px solid #a94442;
+    color: #a94442;
+  }
+
+  .popup button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background-color: #eee;
+    border: none;
+    cursor: pointer;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .logo {
+      width: 100px;
+    }
+    h1 {
+      font-size: 1.4em;
+    }
+  }
+</style>
